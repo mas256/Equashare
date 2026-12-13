@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["vite/client", "node", "chrome"]
   },
-  "include": ["src"],
-  "exclude": []
+  "include": ["src", "../shared"],
+  "exclude": ["../shared/viteShared.ts"]
 }

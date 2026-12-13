@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createSettingsBackupJson, parseSettingsBackupJson } from '../../shared/settingsTransfer';
+import { createSettingsBackupJson, parseSettingsBackupJson } from './settingsTransfer';
 
 describe('settings JSON transfer', () => {
   it('exports only supported preferences and includes the active language', () => {

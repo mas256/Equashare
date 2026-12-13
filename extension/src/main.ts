@@ -1,5 +1,5 @@
 import './style.css';
-import { composeMathML, composeSvg, composeUnicodeApprox, setCJKFontReadyListener, splitLinesWithNumbers, RenderOptions } from './mathRender';
+import { composeMathML, composeSvg, composeUnicodeApprox, setCJKFontReadyListener, splitLinesWithNumbers, RenderOptions } from '../../shared/mathRender';
 import { t, applyI18nToDom, getLang, setLang, Lang } from './i18n';
 import * as platform from './platform';
 import { COMMON_SETTING_KEYS, createSettingsBackupJson, parseSettingsBackupJson } from '../../shared/settingsTransfer';

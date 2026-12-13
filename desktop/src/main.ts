@@ -1,5 +1,5 @@
 import './style.css';
-import { composeMathML, composeSvg, composeUnicodeApprox, splitLinesWithNumbers, setCJKFontReadyListener, RenderOptions } from './mathRender';
+import { composeMathML, composeSvg, composeUnicodeApprox, splitLinesWithNumbers, setCJKFontReadyListener, RenderOptions } from '../../shared/mathRender';
 import { t, applyI18nToDom, getLang, setLang, Lang } from './i18n';
 import { invoke } from '@tauri-apps/api/tauri';
 import { save, ask, open as openDialogPicker } from '@tauri-apps/api/dialog';

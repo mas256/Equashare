@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
+import { sharedDependencyAliases } from '../shared/viteShared';
 
 const require = createRequire(import.meta.url);
 const mathjaxVersion = require('mathjax-full/package.json').version;
@@ -12,9 +13,15 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // https://tauri.app/v1/guides/getting-started/setup/vite/
 export default defineConfig(async () => ({
   clearScreen: false,
+  // shared/mathRender.ts などの bare import を、このパッケージの node_modules へ解決する。
+  resolve: {
+    alias: sharedDependencyAliases(__dirname),
+  },
   server: {
     port: 5173,
     strictPort: true,
+    // shared/ はパッケージのルート外にあるため、開発サーバーからの読み込みを許可する。
+    fs: { allow: [resolve(__dirname, '..')] },
     // src-tauri/target 以下はcargoがビルド中に.exe等を書き換え続けるため、
     // ここをViteの監視対象に含めているとWindowsでファイルロック(EBUSY)を起こし
     // `beforeDevCommand`(=vite)自体が例外終了する。Tauri公式テンプレート通り除外する。

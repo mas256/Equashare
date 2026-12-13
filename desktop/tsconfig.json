@@ -11,8 +11,12 @@
     "strict": true,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
+    "paths": {
+      "mathjax-full/*": ["./node_modules/mathjax-full/*"],
+      "vitest": ["./node_modules/vitest"]
+    },
     "types": ["vite/client"]
   },
-  "include": ["src"],
-  "exclude": ["src/**/*.test.ts", "src/test/**"]
+  "include": ["src", "../shared"],
+  "exclude": ["src/**/*.test.ts", "src/test/**", "../shared/**/*.test.ts", "../shared/test/**", "../shared/viteShared.ts"]
 }

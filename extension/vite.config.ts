@@ -1,9 +1,13 @@
 import { defineConfig } from 'vite';
 import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
+import { sharedDependencyAliases } from '../shared/viteShared';
 
 const require = createRequire(import.meta.url);
 const mathjaxVersion = require('mathjax-full/package.json').version;
 const appVersion = require('./package.json').version;
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // Chrome/Edge拡張機能(MV3)向けビルド設定。
 // public/ 配下(manifest.json / icons / fonts)はViteの標準機能によりそのままdist/ルートへ
@@ -11,11 +15,17 @@ const appVersion = require('./package.json').version;
 // src/background.ts としてビルドパイプラインに含めている(下のrollupOptions.input参照)。
 export default defineConfig(async () => ({
   clearScreen: false,
+  // shared/mathRender.ts などの bare import を、このパッケージの node_modules へ解決する。
+  resolve: {
+    alias: sharedDependencyAliases(__dirname),
+  },
   // Relative asset paths work both from the extension root and GitHub Pages project paths.
   base: './',
   server: {
     port: 5173,
     strictPort: true,
+    // shared/ はパッケージのルート外にあるため、開発サーバーからの読み込みを許可する。
+    fs: { allow: [resolve(__dirname, '..')] },
   },
   // mathjax-full の version.js は、バンドラが PACKAGE_VERSION をグローバル定数として
   // 注入する前提で書かれている (webpack DefinePlugin 想定)。未定義のままだと
