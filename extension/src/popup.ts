@@ -16,7 +16,7 @@
  * データそのものはメイン画面と共有される。
  */
 import './style.css';
-import { composeSvg, splitLinesWithNumbers, RenderOptions } from './mathRender';
+import { composeSvg, splitLinesWithNumbers, RenderOptions } from '../../shared/mathRender';
 import { applyI18nToDom, t } from './i18n';
 import * as platform from './platform';
 

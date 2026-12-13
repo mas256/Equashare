@@ -1,5 +1,5 @@
 /**
- * mathRender.ts (browser / Tauri WebView 版)
+ * mathRender.ts (desktop・extension 共通。browser / Tauri WebView 版)
  *
  * VSCode拡張版 (mathRenderer.ts) と同じアルゴリズムを、Node依存 (fs/path/sharp) なしで
  * ブラウザ環境(WebView)だけで完結するように移植したもの。
@@ -243,7 +243,9 @@ function normalizeVectorCommands(tex: string): string {
 // CJK フォールバック <text> -> フォントアウトライン <path>
 // ---------------------------------------------------------------------------
 
-const CJK_FONT_URL = '/fonts/NotoSerifJP-Regular.woff';
+// Resolve from the deployed app URL so the same build works at both the extension root
+// and a GitHub Pages project path such as /math-textbooks/.
+const CJK_FONT_URL = new URL(`${import.meta.env.BASE_URL}fonts/NotoSerifJP-Regular.woff`, document.baseURI).href;
 
 type CjkFontState = 'unloaded' | 'loading' | 'ready';
 let cjkFontState: CjkFontState = 'unloaded';
